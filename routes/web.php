@@ -20,4 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('pasien', PasienController::class)
         ->except('show')
         ->parameters(['pasien' => 'pasien']);
+
+    Route::resource('dokter', App\Http\Controllers\DokterController::class)
+        ->except('show')
+        ->parameters(['dokter' => 'dokter']);
 });
