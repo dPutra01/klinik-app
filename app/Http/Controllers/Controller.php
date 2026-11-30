@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Routing\Controller as BaseController;
+use App\Models\Pasien;
 
 class Controller extends BaseController
 {
@@ -15,8 +16,8 @@ class PasienController extends Controller
 {
     public function index()
     {
-        $pasiens = Pasien::latest()->paginate(10);
-        return view('pasien.index', compact('pasiens'));
+        $pasien = Pasien::latest()->paginate(10);
+        return view('pasien.index', compact('pasien'));
     }
 
     public function create()
