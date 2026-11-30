@@ -36,16 +36,13 @@
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('dokter.index') }}">Dokter</a>
-
-
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('pasien.index') }}">Pasien</a>
-
-
+                                </li>
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('pasien.index') }}">Pasien</a>
                                 </li>
-                        @endauth
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('kunjungan.index') }}">Kunjungan</a>
+                                                    @endauth
                     </ul>
 
                     <!-- Right Side Of Navbar -->
