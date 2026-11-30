@@ -34,20 +34,13 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('poliklinik.index') }}">Poliklinik</a>
                                 </li>
-<<<<<<< HEAD
-<<<<<<< HEAD
+
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('dokter.index') }}">Dokter</a>
-=======
-
+                                </li>
+                                
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('pasien.index') }}">Pasien</a>
->>>>>>> fitur/pasien
-=======
-
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('pasien.index') }}">Pasien</a>
->>>>>>> 55c03ad878bb6fae364038e9db37da7be7350e16
                                 </li>
                         @endauth
                     </ul>
