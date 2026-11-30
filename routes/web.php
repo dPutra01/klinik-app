@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PoliklinikController;
 use App\Http\Controllers\DokterController;
+use App\Http\Controllers\PasienController;
 
 Route::get('/', function () {
     return redirect()->route('home');
@@ -20,4 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('dokter', DokterController::class)
         ->except('show')
         ->parameters(['dokter' => 'dokter']);
+    Route::resource('pasien', PasienController::class)
+        ->except('show')
+        ->parameters(['pasien' => 'pasien']);
 });
