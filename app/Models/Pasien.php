@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Pasien extends Model
 {
-    protected $table = 'pasien';
+    protected $table = 'pasiens';
 
     protected $fillable = [
         'nama', 
