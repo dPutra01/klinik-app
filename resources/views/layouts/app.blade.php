@@ -34,6 +34,10 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="{{ route('poliklinik.index') }}">Poliklinik</a>
                                 </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('pasien.index') }}">Pasien</a>
+                                </li>
                         @endauth
                     </ul>
 
