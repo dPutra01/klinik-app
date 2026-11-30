@@ -14,8 +14,12 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-    {
-        $this->call(PasienSeeder::class);
+        {
+            $this->call([
+        PoliklinikSeeder::class,
+        DokterSeeder::class,
+        PasienSeeder::class,
+    ]);
         // User::factory(10)->create();
 
         User::factory()->create([
