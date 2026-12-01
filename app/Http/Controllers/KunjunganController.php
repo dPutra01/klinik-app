@@ -2,64 +2,66 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Dokter;
 use App\Models\Kunjungan;
+use App\Models\Pasien;
 use Illuminate\Http\Request;
 
 class KunjunganController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private function rules(): array
+    {
+        return [
+            'pasien_id'         => 'required|exists:pasiens,id',
+            'dokter_id'         => 'required|exists:dokters,id',
+            'tanggal_kunjungan' => 'required|date',
+            'keluhan'           => 'required|string|max:500',
+            'diagnosa'          => 'nullable|string|max:500',
+            'status'            => 'required|in:Menunggu,Selesai,Batal',
+        ];
+    }
+
     public function index()
     {
-        //
+        $kunjungans = Kunjungan::with(['pasien', 'dokter'])->latest()->paginate(10);
+        return view('kunjungan.index', compact('kunjungans'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $pasiens = Pasien::orderBy('nama')->get();
+        $dokters = Dokter::orderBy('nama')->get();
+        return view('kunjungan.create', compact('pasiens', 'dokters'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Kunjungan::create($request->validate($this->rules()));
+
+        return redirect()->route('kunjungan.index')
+            ->with('success', 'Kunjungan berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Kunjungan $kunjungan)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Kunjungan $kunjungan)
     {
-        //
+        $pasiens = Pasien::orderBy('nama')->get();
+        $dokters = Dokter::orderBy('nama')->get();
+        return view('kunjungan.edit', compact('kunjungan', 'pasiens', 'dokters'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Kunjungan $kunjungan)
     {
-        //
+        $kunjungan->update($request->validate($this->rules()));
+
+        return redirect()->route('kunjungan.index')
+            ->with('success', 'Kunjungan berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Kunjungan $kunjungan)
     {
-        //
+        $kunjungan->delete();
+
+        return redirect()->route('kunjungan.index')
+            ->with('success', 'Kunjungan berhasil dihapus.');
     }
 }
